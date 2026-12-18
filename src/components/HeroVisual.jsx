@@ -1,7 +1,5 @@
 import { useEffect, useRef } from 'react'
 
-const GAP = 6
-const LEN = 7.1
 const UP = -Math.PI / 2
 
 /** Formations — trajectory graph, AISI wordmark. */
@@ -240,6 +238,11 @@ export default function HeroVisual({ className = '' }) {
     let H = 0
     let cols = 0
     let rows = 0
+    // Grid spacing adapts to the canvas size so narrow (mobile) canvases
+    // keep enough columns to form symbols with similar detail to desktop.
+    let gap = 6
+    let strokeLen = 7.1
+    let lineScale = 1
     let cells = []
     let aisiMask = null
     let frame = 0
@@ -259,18 +262,21 @@ export default function HeroVisual({ className = '' }) {
       canvas.height = Math.round(H * dpr)
       g.setTransform(dpr, 0, 0, dpr, 0, 0)
       aisiMask = buildAisiMask(W, H)
+      gap = Math.max(3, Math.min(6, Math.min(W, H) / 88))
+      strokeLen = gap * 1.1833
+      lineScale = gap / 6
       cells = []
-      cols = Math.floor(W / GAP)
-      rows = Math.floor(H / GAP)
-      const ox = (W - (cols - 1) * GAP) / 2
-      const oy = (H - (rows - 1) * GAP) / 2
+      cols = Math.floor(W / gap)
+      rows = Math.floor(H / gap)
+      const ox = (W - (cols - 1) * gap) / 2
+      const oy = (H - (rows - 1) * gap) / 2
       for (let r = 0; r < rows; r += 1) {
         for (let c = 0; c < cols; c += 1) {
           cells.push({
             c,
             r,
-            x: ox + c * GAP,
-            y: oy + r * GAP,
+            x: ox + c * gap,
+            y: oy + r * gap,
             base: rand() * Math.PI * 2,
             angle: rand() * Math.PI * 2,
             pull: 0,
@@ -504,10 +510,11 @@ export default function HeroVisual({ className = '' }) {
         const speed = Math.min(1.4, Math.abs(cell.angVel) * 9)
         const light = inFormation ? 0.85 + groupPulse * 0.15 : 0.7
         const len =
-          LEN *
+          strokeLen *
           (0.55 + drama * 0.65) *
           (1 + breath * 0.5 + speed * (0.1 + 0.35 * midMorph) + hover * 0.06)
-        const streak = Math.min(2.4, Math.abs(cell.angVel) * 12) * (0.2 + 0.8 * midMorph)
+        const streak =
+          Math.min(2.4, Math.abs(cell.angVel) * 12) * (0.2 + 0.8 * midMorph) * lineScale
         const disp = 1.5 + 3.5 * midMorph
         const sx = cell.x + Math.cos(cell.angle) * cell.angVel * disp + holdGlitchX
         const sy = cell.y + Math.sin(cell.angle) * cell.angVel * disp
@@ -522,7 +529,7 @@ export default function HeroVisual({ className = '' }) {
           vis *
           light
         g.strokeStyle = `rgba(${red}, ${gr}, ${bl}, ${Math.min(1, alpha)})`
-        g.lineWidth = 0.85 + drama * 0.95 + speed * 0.2 * midMorph
+        g.lineWidth = (0.85 + drama * 0.95 + speed * 0.2 * midMorph) * lineScale
         g.beginPath()
         g.moveTo(sx - dx, sy - dy)
         g.lineTo(sx + dx, sy + dy)
