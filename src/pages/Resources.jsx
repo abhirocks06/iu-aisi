@@ -1,5 +1,6 @@
 import JoinCTA from '../components/JoinCTA'
-import { resourceSections } from '../data/resources'
+import { ArrowUpRightIcon } from '../components/icons'
+import { researchOrganizations, resourceSections } from '../data/resources'
 
 const [courseSection, ...otherSections] = resourceSections
 const course = courseSection?.items?.[0]
@@ -11,14 +12,12 @@ function ResourceLink({ item }) {
       {...(item.href
         ? { target: '_blank', rel: 'noreferrer' }
         : { onClick: (event) => event.preventDefault() })}
-      className="inline-block no-underline transition-opacity hover:opacity-70"
+      className="group inline-flex items-center gap-1.5 no-underline"
     >
-      <span className="text-base font-normal tracking-tight text-ink hover:underline hover:underline-offset-4">
+      <span className="text-base leading-snug tracking-tight text-ink underline-offset-4 group-hover:underline">
         {item.title}
       </span>
-      {item.description ? (
-        <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.description}</p>
-      ) : null}
+      <ArrowUpRightIcon className="h-3.5 w-3.5 shrink-0 text-muted transition duration-200 group-hover:-translate-y-px group-hover:translate-x-px group-hover:text-crimson" />
     </a>
   )
 }
@@ -62,21 +61,26 @@ export default function Resources() {
       ) : null}
 
       <section className="mx-auto w-full max-w-site px-5 py-14 sm:px-8 sm:py-20">
-        <div className="animate-rise-delay grid gap-14 sm:gap-16 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-20">
-          {otherSections.map((section) => (
-            <div key={section.title}>
-              <h2 className="font-display text-2xl font-normal tracking-tight text-ink">
-                {section.title}
-              </h2>
-              <ul className="mt-6 space-y-6">
-                {section.items.map((item) => (
-                  <li key={item.href ?? item.title}>
-                    <ResourceLink item={item} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="animate-rise-delay border-b border-line">
+          {[...otherSections, { title: 'Research Organizations', items: researchOrganizations }].map(
+            (section) => (
+              <div
+                key={section.title}
+                className="grid gap-6 border-t border-line py-10 sm:py-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12"
+              >
+                <h2 className="font-display text-2xl font-normal tracking-tight text-ink sm:text-[1.75rem]">
+                  {section.title}
+                </h2>
+                <ul className="grid gap-x-12 gap-y-4 sm:grid-cols-2">
+                  {section.items.map((item) => (
+                    <li key={item.href ?? item.title}>
+                      <ResourceLink item={item} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ),
+          )}
         </div>
       </section>
 

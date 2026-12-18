@@ -1,7 +1,25 @@
 /*
  * Small icon set.
- * LinkedIn: Simple Icons (CC0). GitHub and Globe: Lucide (ISC), https://lucide.dev.
+ * LinkedIn: Simple Icons (CC0). GitHub, Globe, and ArrowUpRight: Lucide (ISC), https://lucide.dev.
  */
+
+export function ArrowUpRightIcon({ className = 'h-4 w-4' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </svg>
+  )
+}
 
 export function LinkedInIcon({ className = 'h-4 w-4' }) {
   return (

@@ -19,21 +19,24 @@ function MemberCard({ member }) {
           alt={member.name}
           width={448}
           height={560}
-          className="aspect-[4/5] w-full object-cover"
-          style={{ objectPosition: member.photoPosition ?? 'center' }}
+          className="aspect-[4/5] w-full rounded-sm object-cover"
+          style={{ objectPosition: member.photoPosition ?? 'center 30%' }}
         />
       ) : (
         <div
-          className="flex aspect-[4/5] w-full items-center justify-center bg-surface-muted text-sm text-muted"
+          className="flex aspect-[4/5] w-full items-center justify-center rounded-sm bg-surface-muted text-sm text-muted"
           aria-hidden="true"
         >
           Photo
         </div>
       )}
       <h3 className="mt-4 text-base font-medium tracking-tight text-ink sm:text-lg">{member.name}</h3>
-      <p className="mt-1 text-sm text-muted">{member.role}</p>
+      <p className="mt-1 text-sm text-ink-soft">{member.role}</p>
+      {member.blurb ? (
+        <p className="mt-2 text-sm leading-relaxed text-muted">{member.blurb}</p>
+      ) : null}
       {links.length > 0 ? (
-        <div className="mt-1 -ml-2.5 flex items-center">
+        <div className="mt-2 -ml-2.5 flex items-center">
           {links.map(({ key, label, Icon }) => (
             <a
               key={key}
@@ -42,9 +45,9 @@ function MemberCard({ member }) {
               rel="noreferrer"
               aria-label={key === 'website' ? `${member.name}’s website` : `${member.name} on ${label}`}
               title={label}
-              className="inline-flex h-9 w-9 items-center justify-center text-muted transition-colors hover:text-ink"
+              className="inline-flex h-9 w-9 items-center justify-center text-muted transition duration-200 hover:-translate-y-px hover:text-crimson"
             >
-              <Icon />
+              <Icon className="h-[18px] w-[18px]" />
             </a>
           ))}
         </div>
@@ -65,24 +68,22 @@ export default function Team() {
       </section>
 
       <section className="mx-auto w-full max-w-site px-5 py-12 sm:px-8 sm:py-16">
-        <div className="animate-rise-delay">
+        <div className="animate-rise-delay grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
           <h2 className="font-display text-2xl tracking-tight text-ink sm:text-3xl">
             Executive Board
           </h2>
-
-          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
             {officers.map((member, index) => (
               <MemberCard key={`${member.role}-${index}`} member={member} />
             ))}
           </ul>
         </div>
 
-        <div className="mt-20">
+        <div className="mt-20 grid gap-8 sm:mt-24 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
           <h2 className="font-display text-2xl tracking-tight text-ink sm:text-3xl">
             Advisory Board
           </h2>
-
-          <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
             {advisoryBoard.map((member) => (
               <MemberCard key={member.name} member={member} />
             ))}

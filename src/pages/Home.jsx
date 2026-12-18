@@ -1,108 +1,377 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import ActivityVisual from '../components/ActivityVisual'
+import { motion } from 'framer-motion'
 import HeroVisual from '../components/HeroVisual'
-import JoinCTA from '../components/JoinCTA'
-import { DISCORD_INVITE } from '../data/site'
+import { BEINVOLVED_URL, DISCORD_INVITE } from '../data/site'
 
-const activities = [
+const problems = [
   {
-    title: 'Discussion Meetings',
-    copy: 'Weekly roundtables on new AI developments and the U.S.-China race at the frontier.',
-    art: 'discussion',
+    title: 'AI Alignment & Control',
+    art: '/art/focus-alignment.jpg',
+    lede: 'How can we ensure advanced AI systems act as intended and remain under human control?',
+    facts: [
+      {
+        title: 'Aligned objectives',
+        copy: 'Specifying goals clearly so systems do what we intend.',
+      },
+      {
+        title: 'Unexpected behavior',
+        copy: 'How models act unpredictably when operating beyond their training.',
+      },
+      {
+        title: 'Human oversight',
+        copy: 'Keeping the ability to monitor, intervene in, and stop capable systems.',
+      },
+    ],
   },
   {
-    title: 'Research Projects',
-    copy: 'Team projects on alignment, interpretability, evaluations, and governance frameworks.',
-    art: 'research',
+    title: 'Geopolitical Competition',
+    art: '/art/problem-race.jpg',
+    lede: 'How can nations navigate competition over advanced AI while maintaining global stability and safety?',
+    facts: [
+      { title: 'Strategic competition', copy: 'How rivalry between nations shapes the pace and priorities of AI development.' },
+      { title: 'AI leadership', copy: 'Who leads at the frontier, and what that leadership means for safety.' },
+      { title: 'International cooperation', copy: 'Where shared standards and coordination can reduce risk.' },
+    ],
   },
   {
-    title: 'Community Events',
-    copy: 'Speaker panels featuring researchers, policymakers, and industry leaders.',
-    art: 'events',
+    title: 'Economic Transformation',
+    art: '/art/focus-jobs.jpg',
+    lede: 'How will increasingly capable AI reshape labor markets, economic institutions, and the distribution of wealth?',
+    facts: [
+      { title: 'Automation', copy: 'Which tasks and roles AI is likely to transform first.' },
+      { title: 'Labor markets', copy: 'How work, skills, and entry-level paths may change.' },
+      { title: 'Economic inequality', copy: 'How gains from AI could be distributed across workers, firms, and countries.' },
+    ],
+  },
+  {
+    title: 'Biosecurity & Cybersecurity',
+    art: '/art/focus-bio.jpg',
+    lede: 'How can society mitigate the misuse of increasingly capable AI systems?',
+    facts: [
+      { title: 'Dual-use capabilities', copy: 'How the same systems can aid science and amplify malicious use.' },
+      { title: 'Threat prevention', copy: 'Approaches to keeping dangerous capabilities out of the wrong hands.' },
+      { title: 'Safety evaluations', copy: 'How models are tested for risky capabilities before release.' },
+    ],
+  },
+  {
+    title: 'AI & National Security',
+    art: '/art/focus-war.jpg',
+    lede: 'What are the implications of AI for military operations, strategic stability, and international security?',
+    facts: [
+      { title: 'Autonomous systems', copy: 'Systems that select and engage targets with less human involvement.' },
+      { title: 'Human oversight', copy: 'Keeping people accountable for consequential decisions.' },
+      { title: 'Escalation', copy: 'How faster decision cycles could push conflicts out of control.' },
+    ],
+  },
+  {
+    title: 'Openness & Access',
+    art: '/art/focus-open.jpg',
+    lede: 'How should access to advanced AI capabilities be balanced against security and safety concerns?',
+    facts: [
+      { title: 'Open-weight models', copy: 'Models anyone can download, study, and modify.' },
+      { title: 'Democratization', copy: 'Broader access to capability, and the tradeoffs that come with it.' },
+      { title: 'Concentration of power', copy: 'How closed systems keep influence with a few organizations.' },
+    ],
+  },
+  {
+    title: 'AI Consciousness & Welfare',
+    art: '/art/focus-welfare.jpg',
+    lede: 'Could artificial systems develop morally relevant experiences, and how should society respond?',
+    facts: [
+      { title: 'Consciousness', copy: 'What it would take for an AI system to have experiences.' },
+      { title: 'Moral status', copy: 'Whether and when models deserve moral consideration.' },
+      { title: 'Ethics', copy: 'How to act responsibly while the science remains uncertain.' },
+    ],
   },
 ]
 
+const risks = [
+  {
+    title: 'Misuse',
+    art: '/art/risk-misuse.jpg',
+    copy: 'The use of increasingly capable systems to facilitate cyberattacks, biological threats, and information warfare.',
+  },
+  {
+    title: 'Misalignment',
+    art: '/art/risk-misalignment.jpg',
+    copy: 'The emergence of unintended behaviors and objectives that conflict with human intentions and values.',
+  },
+  {
+    title: 'Loss of control',
+    art: '/art/risk-control.jpg',
+    copy: 'The inability of humans to effectively supervise, intervene in, or constrain increasingly autonomous systems.',
+  },
+  {
+    title: 'Structural risks',
+    art: '/art/risk-structural.jpg',
+    copy: 'The disruption of economies and institutions, concentration of power, and intensification of geopolitical competition.',
+  },
+]
+
+const missionPillars = [
+  {
+    title: 'Research',
+    copy: 'Examining the technical, economic, geopolitical, and ethical implications of advanced AI.',
+  },
+  {
+    title: 'Education',
+    copy: 'Building understanding of AI safety and governance through discussions, workshops, and reading groups.',
+  },
+  {
+    title: 'Public Engagement',
+    copy: 'Contributing to the broader conversation on AI through reports, policy briefs, and expert dialogue.',
+  },
+]
+
+function Plate({ src, className = '', loading = 'lazy' }) {
+  return (
+    <div className={`overflow-hidden rounded-sm bg-surface-muted ${className}`}>
+      <img
+        src={src}
+        alt=""
+        loading={loading}
+        decoding="async"
+        className="h-full w-full object-cover"
+      />
+    </div>
+  )
+}
+
+function RiskCard({ risk }) {
+  return (
+    <li className="group flex flex-col">
+      <Plate src={risk.art} className="aspect-square sm:aspect-[4/5]" />
+      <h4 className="mt-3 text-base font-medium tracking-tight text-ink sm:mt-5 sm:text-lg">
+        {risk.title}
+      </h4>
+      <p className="mt-1.5 text-sm leading-snug text-muted sm:mt-2 sm:text-[0.95rem] sm:leading-relaxed">
+        {risk.copy}
+      </p>
+    </li>
+  )
+}
+
+function FocusItem({ problem, open, onToggle }) {
+  return (
+    <div className="border-b border-line">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left sm:py-6"
+      >
+        <h4 className="font-display text-xl tracking-tight text-ink sm:text-2xl">{problem.title}</h4>
+        <motion.span
+          aria-hidden="true"
+          animate={{ rotate: open ? 45 : 0 }}
+          transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="flex h-8 w-8 shrink-0 items-center justify-center text-xl leading-none text-muted"
+        >
+          +
+        </motion.span>
+      </button>
+      <motion.div
+        initial={false}
+        animate={open ? 'open' : 'closed'}
+        variants={{
+          open: {
+            height: 'auto',
+            transition: { height: { duration: 0.45, ease: [0.32, 0.72, 0, 1] } },
+          },
+          closed: {
+            height: 0,
+            transition: { height: { duration: 0.35, ease: [0.32, 0.72, 0, 1] } },
+          },
+        }}
+        className="overflow-hidden"
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <motion.div
+          variants={{
+            open: { opacity: 1, y: 0, transition: { duration: 0.3, delay: 0.08, ease: 'easeOut' } },
+            closed: { opacity: 0, y: -6, transition: { duration: 0.18, ease: 'easeIn' } },
+          }}
+          style={{ willChange: 'opacity, transform' }}
+        >
+          <div className="grid gap-8 pb-10 pt-2 sm:gap-10 sm:pb-12 md:grid-cols-2 lg:gap-14">
+            <div className="flex min-w-0 flex-col justify-center">
+              <p className="max-w-xl font-display text-xl leading-snug tracking-tight text-ink sm:text-2xl sm:leading-snug">
+                {problem.lede}
+              </p>
+              <ul className="mt-7 max-w-xl space-y-6">
+                {problem.facts.map((fact) => (
+                  <li key={fact.title}>
+                    <p className="text-[0.95rem] font-medium tracking-tight text-ink sm:text-base">
+                      {fact.title}
+                    </p>
+                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{fact.copy}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Plate src={problem.art} className="aspect-[4/3] w-full md:aspect-auto md:h-full md:min-h-[20rem]" loading="eager" />
+          </div>
+        </motion.div>
+      </motion.div>
+    </div>
+  )
+}
+
 export default function Home() {
+  const underlineRef = useRef(null)
+  const [openFocus, setOpenFocus] = useState(null)
+
+  useEffect(() => {
+    const el = underlineRef.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add('is-drawn')
+          io.disconnect()
+        }
+      },
+      { threshold: 1, rootMargin: '0px 0px -28% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   return (
     <div className="flex flex-1 flex-col">
       <section className="bg-paper">
-        <div className="mx-auto grid max-w-site items-center gap-12 px-5 pt-16 pb-20 sm:px-8 sm:pt-20 sm:pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:pt-24 lg:pb-28">
-          <div className="animate-rise">
-            <h1 className="font-display text-[2.4rem] leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.35rem]">
-              AI Safety Initiative at&nbsp;IU&nbsp;Bloomington
-            </h1>
-            <p className="mt-6 max-w-[22.75rem] text-base leading-relaxed text-muted sm:max-w-md sm:text-lg">
-              An interdisciplinary research community working to ensure advanced AI benefits
-              humanity.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a
-                href={DISCORD_INVITE}
-                target="_blank"
-                rel="noreferrer"
-                className="btn-solid"
-              >
-                Join Discord
-              </a>
-              <Link to="/events" className="btn-outline">
-                Explore Events
-              </Link>
-            </div>
+        <div className="mx-auto flex max-w-site flex-col items-center px-5 pt-16 pb-12 text-center sm:px-8 sm:pt-20 lg:pt-24">
+          <h1 className="animate-rise font-display text-[2.5rem] leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
+            Preparing for an age
+            <br />
+            of superintelligence
+          </h1>
+          <p className="animate-rise mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
+            We&apos;re a community at IU dedicated to reducing the risks of advanced AI and
+            shaping its future.
+          </p>
+          <div className="animate-rise mt-8 flex flex-wrap justify-center gap-3">
+            <a href={DISCORD_INVITE} target="_blank" rel="noreferrer" className="btn-solid">
+              Join Discord
+            </a>
+            <Link to="/resources" className="btn-outline">
+              Explore Resources
+            </Link>
           </div>
 
-          <HeroVisual className="animate-rise-delay mx-auto lg:mx-0 lg:justify-self-end" />
+          <div className="animate-rise-delay mt-8 h-96 w-full sm:mt-10 sm:h-[28rem] lg:h-[32rem]">
+            <HeroVisual className="h-full w-full" />
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-paper">
+        <div className="mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <h2 className="animate-rise font-display text-[1.85rem] leading-[1.25] tracking-tight text-ink sm:text-4xl sm:leading-[1.2] lg:text-[2.75rem]">
+              The future of AI is{' '}
+              <span ref={underlineRef} className="scroll-underline">
+                not predetermined
+              </span>
+              .
+            </h2>
+            <p className="animate-rise-delay mt-8 max-w-xl text-base leading-[1.75] text-ink-soft sm:text-lg sm:leading-[1.8]">
+              Artificial intelligence is advancing rapidly, raising fundamental questions about how
+              these systems should be developed, deployed, and governed. As their capabilities
+              grow, so do the risks they pose.
+            </p>
+          </div>
+
+          <div className="animate-rise-delay mt-16 sm:mt-20">
+            <ul className="grid grid-cols-1 gap-x-4 gap-y-7 min-[360px]:grid-cols-2 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4 lg:gap-y-12">
+              {risks.map((risk) => (
+                <RiskCard key={risk.title} risk={risk} />
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
       <section className="bg-surface">
-        <div className="mx-auto grid max-w-site gap-10 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start lg:gap-16">
-          <div className="animate-rise">
-            <h2 className="font-display max-w-md text-3xl leading-[1.15] tracking-tight text-ink sm:text-4xl">
-              Our mission
-            </h2>
-          </div>
-          <div className="animate-rise-delay max-w-[calc(36rem-2.5ch)] space-y-5 text-base leading-[1.75] text-ink-soft sm:text-lg sm:leading-[1.8]">
-            <p>
-              It’s hard to miss how fast AI is moving. Frontier AI systems are gaining capability
-              faster than our ability to understand, evaluate, or control them, and keeping them
-              aligned with human interests remains one of the most consequential problems of our
-              time.
-            </p>
-            <p>
-              We’re a community of students and faculty at Indiana University working
-              to reduce catastrophic risks from advanced AI. We study how these models behave,
-              along with the ethical, economic, and geopolitical implications of deploying them.
+        <div className="mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-28">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="animate-rise mx-auto font-display text-[1.65rem] leading-[1.3] tracking-tight text-ink sm:text-3xl sm:leading-[1.25] lg:text-[2.35rem]">
+              Our mission is to reduce the risks of advanced AI and contribute to its
+              responsible development through research, education, and public engagement.
             </p>
           </div>
+
+          <ol className="animate-rise-delay mx-auto mt-16 grid max-w-5xl gap-0 border-t border-line sm:mt-20 sm:grid-cols-3">
+            {missionPillars.map((pillar, i) => (
+              <li
+                key={pillar.title}
+                className={`flex flex-col px-0 py-10 text-left sm:px-8 sm:py-12 ${
+                  i > 0 ? 'border-t border-line sm:border-t-0 sm:border-l' : ''
+                }`}
+              >
+                <span className="font-display text-3xl tracking-tight text-crimson sm:text-4xl">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-5 font-display text-2xl tracking-tight text-ink sm:text-[1.75rem]">
+                  {pillar.title}
+                </h3>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{pillar.copy}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
       <section className="bg-paper">
-        <div className="mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-24">
-          <h2 className="animate-rise font-display text-3xl leading-[1.15] tracking-tight text-ink sm:text-4xl">
-            What we do
-          </h2>
+        <div className="mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-28">
+          <div className="max-w-2xl">
+            <h2 className="animate-rise font-display text-3xl leading-[1.15] tracking-tight text-ink sm:text-4xl">
+              Areas of focus
+            </h2>
+          </div>
 
-          <ul className="animate-rise-delay mt-12 grid gap-4 sm:mt-14 lg:grid-cols-3 lg:gap-4">
-            {activities.map((item) => (
-              <li
-                key={item.title}
-                className="flex flex-col border border-line px-5 pb-5 pt-6 sm:px-6 sm:pb-6 sm:pt-7"
-              >
-                <h3 className="text-xl font-medium tracking-tight text-ink">{item.title}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">
-                  {item.copy}
-                </p>
-                <div className="mt-8 aspect-[5/4] w-full">
-                  <ActivityVisual kind={item.art} />
-                </div>
-              </li>
+          <div className="animate-rise-delay mt-8 border-t border-line sm:mt-10">
+            {problems.map((problem) => (
+              <FocusItem
+                key={problem.title}
+                problem={problem}
+                open={openFocus === problem.title}
+                onToggle={() =>
+                  setOpenFocus((prev) => (prev === problem.title ? null : problem.title))
+                }
+              />
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
-      <JoinCTA id="join" title="New members always welcome." />
+      <section id="join" className="mt-auto bg-surface">
+        <div className="mx-auto flex max-w-site flex-col items-center gap-8 px-5 py-20 text-center sm:px-8 sm:py-24 lg:flex-row lg:justify-between lg:text-left lg:gap-12">
+          <div className="mx-auto max-w-xl lg:mx-0">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-tight text-ink sm:text-4xl">
+              Be part of the conversation
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted">
+              The future of AI concerns every discipline. Whether your interests lie in computer
+              science, economics, philosophy, public policy, or something else entirely, there is a
+              place for you in our community.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-muted">
+              No prior experience with AI is required.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap justify-center gap-3 lg:justify-start">
+            <a href={DISCORD_INVITE} target="_blank" rel="noreferrer" className="btn-solid">
+              Join Discord
+            </a>
+            <a href={BEINVOLVED_URL} target="_blank" rel="noreferrer" className="btn-outline">
+              Register on beINvolved
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

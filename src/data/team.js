@@ -11,23 +11,19 @@ export const officers = [
   {
     name: 'Abhinav Sisodiya',
     role: 'President',
-    blurb: 'Placeholder: leadership bio coming soon.',
     links: { linkedin: 'https://www.linkedin.com/in/abhinavsisodiya' },
   },
   {
     name: 'TBD',
-    role: 'Event Manager',
-    blurb: 'Placeholder: leadership bio coming soon.',
+    role: 'Technical Lead',
+  },
+  {
+    name: 'TBD',
+    role: 'Governance Lead',
   },
   {
     name: 'TBD',
     role: 'Media Lead',
-    blurb: 'Placeholder: leadership bio coming soon.',
-  },
-  {
-    name: 'TBD',
-    role: 'Treasurer',
-    blurb: 'Placeholder: leadership bio coming soon.',
   },
 ]
 

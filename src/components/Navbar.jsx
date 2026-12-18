@@ -4,7 +4,6 @@ import { createPortal } from 'react-dom'
 import { DISCORD_INVITE } from '../data/site'
 
 const links = [
-  { to: '/events', label: 'Events' },
   { to: '/resources', label: 'Resources' },
   { to: '/team', label: 'Team' },
 ]
@@ -90,7 +89,7 @@ function MobileMenuOverlay({ pathname, onClose }) {
             href={DISCORD_INVITE}
             target="_blank"
             rel="noreferrer"
-            className="btn-solid w-full"
+            className="btn-crimson w-full"
             onClick={onClose}
           >
             Get involved
@@ -185,7 +184,7 @@ export default function Navbar() {
               href={DISCORD_INVITE}
               target="_blank"
               rel="noreferrer"
-              className="btn-solid !px-3.5 !py-1.5 text-xs"
+              className="btn-crimson !px-3.5 !py-1.5 text-xs"
             >
               Get involved
             </a>
