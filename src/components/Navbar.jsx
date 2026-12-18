@@ -1,7 +1,7 @@
 import { NavLink, Link, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { DISCORD_INVITE } from '../data/site'
+import { CONTACT_EMAIL, DISCORD_INVITE } from '../data/site'
 
 const links = [
   { to: '/resources', label: 'Resources' },
@@ -84,7 +84,7 @@ function MobileMenuOverlay({ pathname, onClose }) {
           )}
         </nav>
 
-        <div className="mobile-menu-item mt-auto py-8" style={{ animationDelay: '0.2s' }}>
+        <div className="mobile-menu-item mt-auto flex flex-col gap-3 py-8" style={{ animationDelay: '0.2s' }}>
           <a
             href={DISCORD_INVITE}
             target="_blank"
@@ -93,6 +93,13 @@ function MobileMenuOverlay({ pathname, onClose }) {
             onClick={onClose}
           >
             Get involved
+          </a>
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="btn-outline w-full"
+            onClick={onClose}
+          >
+            Contact us
           </a>
         </div>
       </div>
