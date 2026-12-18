@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { BEINVOLVED_URL, DISCORD_INVITE, INSTAGRAM_URL } from '../data/site'
 
 const navLinks = [
+  { to: '/research', label: 'Research' },
   { to: '/resources', label: 'Resources' },
   { to: '/team', label: 'Team' },
 ]

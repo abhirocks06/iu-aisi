@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 import { CONTACT_EMAIL, DISCORD_INVITE } from '../data/site'
 
 const links = [
+  { to: '/research', label: 'Research' },
   { to: '/resources', label: 'Resources' },
   { to: '/team', label: 'Team' },
 ]

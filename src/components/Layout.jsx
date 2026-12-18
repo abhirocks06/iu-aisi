@@ -5,6 +5,7 @@ import Footer from './Footer'
 
 const PAGE_TITLES = {
   '/': 'Home',
+  '/research': 'Research',
   '/resources': 'Resources',
   '/team': 'Team',
 }
