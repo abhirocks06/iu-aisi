@@ -389,7 +389,7 @@ export default function Home() {
           </div>
 
           <div className="mt-16 sm:mt-20">
-            <ul className="grid grid-cols-1 gap-x-4 gap-y-7 min-[360px]:grid-cols-2 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4 lg:gap-y-12">
+            <ul className="grid grid-cols-1 gap-x-5 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
               {risks.map((risk) => (
                 <RiskCard key={risk.title} risk={risk} />
               ))}
