@@ -139,19 +139,12 @@ function Plate({ src, className = '', loading = 'lazy' }) {
 }
 
 /** Barely-there fade for major headings only. Static under reduced motion. */
-function SoftReveal({
-  children,
-  className,
-  duration = 0.95,
-  delay = 0,
-  margin = '-40px',
-  angle = 105,
-  fade = true,
-}) {
+function SoftReveal({ children, className, duration = 1, delay = 0, margin = '-40px' }) {
   const reduceMotion = useReducedMotion()
   const [done, setDone] = useState(false)
   if (reduceMotion) return <div className={className}>{children}</div>
-  const gradient = `linear-gradient(${angle}deg, #000 22%, rgba(0,0,0,0.65) 36%, rgba(0,0,0,0.22) 52%, transparent 70%)`
+  const gradient =
+    'linear-gradient(90deg, #000 30%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.1) 60%, transparent 70%)'
   return (
     <motion.div
       className={className}
@@ -161,33 +154,23 @@ function SoftReveal({
           : {
               WebkitMaskImage: gradient,
               maskImage: gradient,
-              WebkitMaskSize: '400% 100%',
-              maskSize: '400% 100%',
+              WebkitMaskSize: '350% 100%',
+              maskSize: '350% 100%',
               WebkitMaskRepeat: 'no-repeat',
               maskRepeat: 'no-repeat',
               WebkitMaskClip: 'no-clip',
               maskClip: 'no-clip',
             }
       }
-      initial={{
-        ...(fade ? { opacity: 0 } : {}),
-        WebkitMaskPosition: '100% 0',
-        maskPosition: '100% 0',
-      }}
-      whileInView={{
-        ...(fade ? { opacity: 1 } : {}),
-        WebkitMaskPosition: '0% 0',
-        maskPosition: '0% 0',
-      }}
+      initial={{ opacity: 0, WebkitMaskPosition: '100% 0', maskPosition: '100% 0' }}
+      whileInView={{ opacity: 1, WebkitMaskPosition: '0% 0', maskPosition: '0% 0' }}
       viewport={{ once: true, margin }}
       onAnimationComplete={() => setDone(true)}
       transition={{
         duration,
         delay,
         ease: [0.22, 1, 0.36, 1],
-        ...(fade
-          ? { opacity: { duration: duration * 0.6, delay, ease: 'easeOut' } }
-          : {}),
+        opacity: { duration: duration * 0.35, delay, ease: 'easeOut' },
       }}
     >
       {children}
@@ -215,7 +198,7 @@ function MissionScrollReveal() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start 0.85', 'end 0.45'],
+    offset: ['start 0.88', 'end 0.32'],
   })
 
   if (reduceMotion) {
@@ -289,7 +272,7 @@ function FocusItem({ problem, open, onToggle }) {
           },
           closed: {
             height: 0,
-            transition: { height: { duration: 0.06, ease: 'linear' } },
+            transition: { height: { duration: 0.3, ease: [0.32, 0.72, 0, 1] } },
           },
         }}
         className="overflow-hidden"
@@ -299,7 +282,7 @@ function FocusItem({ problem, open, onToggle }) {
         <motion.div
           variants={{
             open: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } },
-            closed: { opacity: 0, y: -4, transition: { duration: 0.04, ease: 'linear' } },
+            closed: { opacity: 0, y: -4, transition: { duration: 0.18, ease: 'easeIn' } },
           }}
           style={{ willChange: 'opacity, transform' }}
         >
@@ -329,7 +312,7 @@ function FocusItem({ problem, open, onToggle }) {
 
 export default function Home() {
   const underlineRef = useRef(null)
-  const [openFocus, setOpenFocus] = useState(problems[0].title)
+  const [openFocus, setOpenFocus] = useState(null)
 
   useEffect(() => {
     const el = underlineRef.current
@@ -351,16 +334,16 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       <section className="bg-paper">
         <div className="mx-auto flex max-w-site flex-col items-center px-5 pt-16 pb-12 text-center sm:px-8 sm:pt-20 lg:pt-24">
-          <h1 className="animate-rise pb-2 -mb-2 font-display text-[2.5rem] leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="hero-rise pb-2 -mb-2 font-display text-[2.5rem] leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
             Preparing for an age
             <br />
             of superintelligence
           </h1>
-          <p className="animate-rise-delay mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
+          <p className="hero-rise-delay mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
             We&apos;re a community at IU dedicated to reducing the risks of advanced AI and
             shaping its future.
           </p>
-          <div className="animate-rise-delay-2 mt-8 flex flex-wrap justify-center gap-3">
+          <div className="hero-rise-delay-2 mt-8 flex flex-wrap justify-center gap-3">
             <a href={DISCORD_INVITE} target="_blank" rel="noreferrer" className="btn-solid">
               Join Discord
             </a>
@@ -369,7 +352,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="animate-rise-delay-3 mt-8 h-96 w-full sm:mt-10 sm:h-[28rem] lg:h-[32rem]">
+          <div className="hero-rise-delay-3 mt-8 h-96 w-full sm:mt-10 sm:h-[28rem] lg:h-[32rem]">
             <HeroVisual className="h-full w-full" />
           </div>
         </div>
