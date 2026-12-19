@@ -303,14 +303,9 @@ export default function Home() {
             </p>
           </div>
 
-          <ol className="animate-rise-delay mx-auto mt-16 grid max-w-5xl gap-0 border-t border-line sm:mt-20 sm:grid-cols-3">
+          <ol className="animate-rise-delay mx-auto mt-16 grid max-w-5xl gap-10 sm:mt-20 sm:grid-cols-3 sm:gap-12">
             {missionPillars.map((pillar, i) => (
-              <li
-                key={pillar.title}
-                className={`flex flex-col px-0 py-10 text-left sm:px-8 sm:py-12 ${
-                  i > 0 ? 'border-t border-line sm:border-t-0 sm:border-l' : ''
-                }`}
-              >
+              <li key={pillar.title} className="flex flex-col text-left">
                 <span className="font-display text-3xl tracking-tight text-crimson sm:text-4xl">
                   {String(i + 1).padStart(2, '0')}
                 </span>

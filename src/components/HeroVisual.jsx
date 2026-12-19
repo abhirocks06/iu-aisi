@@ -601,7 +601,7 @@ export default function HeroVisual({ className = '' }) {
       if (still) draw(0)
     })
     ro.observe(canvas)
-    canvas.style.touchAction = 'none'
+    canvas.style.touchAction = 'pan-y'
     canvas.style.cursor = 'crosshair'
     canvas.addEventListener('pointermove', onMove)
     canvas.addEventListener('pointerdown', onMove)
