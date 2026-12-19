@@ -285,11 +285,11 @@ function FocusItem({ problem, open, onToggle }) {
         variants={{
           open: {
             height: 'auto',
-            transition: { height: { duration: 0.4, ease: [0.32, 0.72, 0, 1] } },
+            transition: { height: { duration: 0.38, ease: [0.22, 1, 0.36, 1] } },
           },
           closed: {
             height: 0,
-            transition: { height: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } },
+            transition: { height: { duration: 0.06, ease: 'linear' } },
           },
         }}
         className="overflow-hidden"
@@ -298,8 +298,8 @@ function FocusItem({ problem, open, onToggle }) {
       >
         <motion.div
           variants={{
-            open: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
-            closed: { opacity: 0, y: -6, transition: { duration: 0.12, ease: 'easeIn' } },
+            open: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } },
+            closed: { opacity: 0, y: -4, transition: { duration: 0.04, ease: 'linear' } },
           }}
           style={{ willChange: 'opacity, transform' }}
         >
