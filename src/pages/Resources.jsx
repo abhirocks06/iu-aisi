@@ -34,9 +34,9 @@ export default function Resources() {
       </section>
 
       {course ? (
-        <section className="bg-surface">
+        <section className="animate-rise bg-surface">
           <div className="mx-auto flex max-w-site flex-col gap-6 px-5 py-12 sm:px-8 sm:py-16 md:flex-row md:items-center md:justify-between md:gap-12">
-            <div className="max-w-2xl animate-rise">
+            <div className="max-w-2xl">
               <h2 className="font-display text-2xl tracking-tight text-ink sm:text-3xl">
                 {course.title}
               </h2>
@@ -61,7 +61,7 @@ export default function Resources() {
       ) : null}
 
       <section className="mx-auto w-full max-w-site px-5 py-14 sm:px-8 sm:py-20">
-        <div className="animate-rise-delay border-b border-line">
+        <div className="animate-rise border-b border-line">
           {[...otherSections, { title: 'Research Organizations', items: researchOrganizations }].map(
             (section) => (
               <div

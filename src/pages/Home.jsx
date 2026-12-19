@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import HeroVisual from '../components/HeroVisual'
 import { BEINVOLVED_URL, DISCORD_INVITE } from '../data/site'
 
@@ -138,6 +138,108 @@ function Plate({ src, className = '', loading = 'lazy' }) {
   )
 }
 
+/** Barely-there fade for major headings only. Static under reduced motion. */
+function SoftReveal({
+  children,
+  className,
+  duration = 0.95,
+  delay = 0,
+  margin = '-40px',
+  angle = 105,
+  fade = true,
+}) {
+  const reduceMotion = useReducedMotion()
+  if (reduceMotion) return <div className={className}>{children}</div>
+  const gradient = `linear-gradient(${angle}deg, #000 22%, rgba(0,0,0,0.65) 36%, rgba(0,0,0,0.22) 52%, transparent 70%)`
+  return (
+    <motion.div
+      className={className}
+      style={{
+        WebkitMaskImage: gradient,
+        maskImage: gradient,
+        WebkitMaskSize: '400% 100%',
+        maskSize: '400% 100%',
+        WebkitMaskRepeat: 'no-repeat',
+        maskRepeat: 'no-repeat',
+        WebkitMaskClip: 'no-clip',
+        maskClip: 'no-clip',
+      }}
+      initial={{
+        ...(fade ? { opacity: 0 } : {}),
+        WebkitMaskPosition: '100% 0',
+        maskPosition: '100% 0',
+      }}
+      whileInView={{
+        ...(fade ? { opacity: 1 } : {}),
+        WebkitMaskPosition: '0% 0',
+        maskPosition: '0% 0',
+      }}
+      viewport={{ once: true, margin }}
+      transition={{
+        duration,
+        delay,
+        ease: [0.22, 1, 0.36, 1],
+        ...(fade
+          ? { opacity: { duration: duration * 0.6, delay, ease: 'easeOut' } }
+          : {}),
+      }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+const MISSION_TEXT =
+  'Our mission is to reduce the risks of advanced AI and contribute to its responsible development through research, education, and public engagement.'
+const MISSION_WORDS = MISSION_TEXT.split(' ')
+
+function MissionWord({ word, index, total, progress }) {
+  const start = index / total
+  const end = Math.min(1, (index + 1.6) / total)
+  const opacity = useTransform(progress, [start, end], [0.2, 1])
+  return (
+    <motion.span style={{ opacity }} className="inline-block">
+      {word}
+    </motion.span>
+  )
+}
+
+function MissionScrollReveal() {
+  const reduceMotion = useReducedMotion()
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 0.85', 'end 0.45'],
+  })
+
+  if (reduceMotion) {
+    return (
+      <p className="mx-auto max-w-4xl text-center font-display text-[1.65rem] leading-[1.3] tracking-tight text-ink sm:text-3xl sm:leading-[1.25] lg:text-[2.35rem]">
+        {MISSION_TEXT}
+      </p>
+    )
+  }
+
+  return (
+    <p
+      ref={ref}
+      className="mx-auto max-w-4xl text-center font-display text-[1.65rem] leading-[1.3] tracking-tight text-ink sm:text-3xl sm:leading-[1.25] lg:text-[2.35rem]"
+    >
+      {MISSION_WORDS.map((word, index) => (
+        <span key={index}>
+          <MissionWord
+            word={word}
+            index={index}
+            total={MISSION_WORDS.length}
+            progress={scrollYProgress}
+          />
+          {index < MISSION_WORDS.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </p>
+  )
+}
+
 function RiskCard({ risk }) {
   return (
     <li className="group flex flex-col">
@@ -221,7 +323,7 @@ function FocusItem({ problem, open, onToggle }) {
 
 export default function Home() {
   const underlineRef = useRef(null)
-  const [openFocus, setOpenFocus] = useState(null)
+  const [openFocus, setOpenFocus] = useState(problems[0].title)
 
   useEffect(() => {
     const el = underlineRef.current
@@ -243,16 +345,16 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       <section className="bg-paper">
         <div className="mx-auto flex max-w-site flex-col items-center px-5 pt-16 pb-12 text-center sm:px-8 sm:pt-20 lg:pt-24">
-          <h1 className="animate-rise font-display text-[2.5rem] leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="animate-rise pb-2 -mb-2 font-display text-[2.5rem] leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-[3.6rem]">
             Preparing for an age
             <br />
             of superintelligence
           </h1>
-          <p className="animate-rise mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
+          <p className="animate-rise-delay mt-6 max-w-md text-base leading-relaxed text-muted sm:text-lg">
             We&apos;re a community at IU dedicated to reducing the risks of advanced AI and
             shaping its future.
           </p>
-          <div className="animate-rise mt-8 flex flex-wrap justify-center gap-3">
+          <div className="animate-rise-delay-2 mt-8 flex flex-wrap justify-center gap-3">
             <a href={DISCORD_INVITE} target="_blank" rel="noreferrer" className="btn-solid">
               Join Discord
             </a>
@@ -261,7 +363,7 @@ export default function Home() {
             </Link>
           </div>
 
-          <div className="animate-rise-delay mt-8 h-96 w-full sm:mt-10 sm:h-[28rem] lg:h-[32rem]">
+          <div className="animate-rise-delay-3 mt-8 h-96 w-full sm:mt-10 sm:h-[28rem] lg:h-[32rem]">
             <HeroVisual className="h-full w-full" />
           </div>
         </div>
@@ -270,21 +372,21 @@ export default function Home() {
       <section className="bg-paper">
         <div className="mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-28">
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-            <h2 className="animate-rise font-display text-[1.85rem] leading-[1.25] tracking-tight text-ink sm:text-4xl sm:leading-[1.2] lg:text-[2.75rem]">
+            <h2 className="font-display text-[1.85rem] leading-[1.25] tracking-tight text-ink sm:text-4xl sm:leading-[1.2] lg:text-[2.75rem]">
               The future of AI is{' '}
               <span ref={underlineRef} className="scroll-underline">
                 not predetermined
               </span>
               .
             </h2>
-            <p className="animate-rise-delay mt-8 max-w-xl text-base leading-[1.75] text-ink-soft sm:text-lg sm:leading-[1.8]">
+            <p className="mt-8 max-w-xl text-base leading-[1.75] text-ink-soft sm:text-lg sm:leading-[1.8]">
               Artificial intelligence is advancing rapidly, raising fundamental questions about how
               these systems should be developed, deployed, and governed. As their capabilities
               grow, so do the risks they pose.
             </p>
           </div>
 
-          <div className="animate-rise-delay mt-16 sm:mt-20">
+          <div className="mt-16 sm:mt-20">
             <ul className="grid grid-cols-1 gap-x-4 gap-y-7 min-[360px]:grid-cols-2 sm:gap-x-5 sm:gap-y-10 lg:grid-cols-4 lg:gap-y-12">
               {risks.map((risk) => (
                 <RiskCard key={risk.title} risk={risk} />
@@ -296,14 +398,9 @@ export default function Home() {
 
       <section className="bg-surface">
         <div className="mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-28">
-          <div className="mx-auto max-w-4xl text-center">
-            <p className="animate-rise mx-auto font-display text-[1.65rem] leading-[1.3] tracking-tight text-ink sm:text-3xl sm:leading-[1.25] lg:text-[2.35rem]">
-              Our mission is to reduce the risks of advanced AI and contribute to its
-              responsible development through research, education, and public engagement.
-            </p>
-          </div>
+          <MissionScrollReveal />
 
-          <ol className="animate-rise-delay mx-auto mt-16 grid max-w-5xl gap-0 border-t border-line sm:mt-20 sm:grid-cols-3">
+          <ol className="mx-auto mt-16 grid max-w-5xl gap-0 border-t border-line sm:mt-20 sm:grid-cols-3">
             {missionPillars.map((pillar, i) => (
               <li
                 key={pillar.title}
@@ -326,13 +423,13 @@ export default function Home() {
 
       <section className="bg-paper">
         <div className="mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-28">
-          <div className="max-w-2xl">
-            <h2 className="animate-rise font-display text-3xl leading-[1.15] tracking-tight text-ink sm:text-4xl">
+          <SoftReveal className="max-w-2xl">
+            <h2 className="font-display text-3xl leading-[1.15] tracking-tight text-ink sm:text-4xl">
               Areas of focus
             </h2>
-          </div>
+          </SoftReveal>
 
-          <div className="animate-rise-delay mt-8 border-t border-line sm:mt-10">
+          <div className="mt-8 border-t border-line sm:mt-10">
             {problems.map((problem) => (
               <FocusItem
                 key={problem.title}
@@ -348,7 +445,7 @@ export default function Home() {
       </section>
 
       <section id="join" className="mt-auto bg-surface">
-        <div className="mx-auto flex max-w-site flex-col items-center gap-8 px-5 py-20 text-center sm:px-8 sm:py-24 lg:flex-row lg:justify-between lg:text-left lg:gap-12">
+        <SoftReveal className="mx-auto flex max-w-site flex-col items-center gap-8 px-5 py-20 text-center sm:px-8 sm:py-24 lg:flex-row lg:justify-between lg:text-left lg:gap-12">
           <div className="mx-auto max-w-xl lg:mx-0">
             <h2 className="font-display text-3xl leading-[1.15] tracking-tight text-ink sm:text-4xl">
               Be part of the conversation
@@ -370,7 +467,7 @@ export default function Home() {
               Register on beINvolved
             </a>
           </div>
-        </div>
+        </SoftReveal>
       </section>
     </div>
   )

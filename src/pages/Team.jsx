@@ -68,7 +68,7 @@ export default function Team() {
       </section>
 
       <section className="mx-auto w-full max-w-site px-5 py-12 sm:px-8 sm:py-16">
-        <div className="animate-rise-delay grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
+        <div className="animate-rise grid gap-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
           <h2 className="font-display text-2xl tracking-tight text-ink sm:text-3xl">
             Executive Board
           </h2>
@@ -79,7 +79,7 @@ export default function Team() {
           </ul>
         </div>
 
-        <div className="mt-20 grid gap-8 sm:mt-24 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
+        <div className="animate-rise mt-20 grid gap-8 sm:mt-24 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12">
           <h2 className="font-display text-2xl tracking-tight text-ink sm:text-3xl">
             Advisory Board
           </h2>
