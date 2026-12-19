@@ -1,6 +1,13 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import {
+  cancelFrame,
+  frame,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion'
 import HeroVisual from '../components/HeroVisual'
 import { BEINVOLVED_URL, DISCORD_INVITE } from '../data/site'
 
@@ -261,9 +268,80 @@ function RiskCard({ risk }) {
 }
 
 function FocusItem({ problem, open, onToggle }) {
+  const itemRef = useRef(null)
+  const buttonRef = useRef(null)
+  const contentRef = useRef(null)
+  const reduceMotion = useReducedMotion()
+  const prevOpenRef = useRef(open)
+
+  useLayoutEffect(() => {
+    const wasOpen = prevOpenRef.current
+    prevOpenRef.current = open
+    if (!open || wasOpen) return
+    const el = itemRef.current
+    if (!el) return
+    if (reduceMotion) {
+      const timer = window.setTimeout(() => {
+        const rect = el.getBoundingClientRect()
+        const block = rect.height < window.innerHeight * 0.85 ? 'center' : 'start'
+        el.scrollIntoView({ behavior: 'auto', block })
+      }, 360)
+      return () => window.clearTimeout(timer)
+    }
+
+    const initialTop = el.getBoundingClientRect().top
+    const headerH = buttonRef.current?.offsetHeight ?? 0
+    const contentH = contentRef.current?.offsetHeight ?? 0
+    const finalH = headerH + contentH
+    let collapsingAbove = 0
+    for (let sib = el.previousElementSibling; sib; sib = sib.previousElementSibling) {
+      const panel = sib.querySelector('[data-focus-panel]')
+      if (panel) collapsingAbove += panel.offsetHeight
+    }
+    const settledTop = initialTop - collapsingAbove
+    const vh = window.innerHeight
+    const navOffset = 88
+    const alreadyVisible = settledTop >= navOffset && settledTop + finalH <= vh - 24
+    const desiredTop = alreadyVisible
+      ? settledTop
+      : finalH < vh - navOffset - 24
+        ? Math.max(navOffset, (vh - finalH) / 2)
+        : navOffset
+    const distance = settledTop - desiredTop
+    const startY = window.scrollY
+    let stopped = false
+    const startTime = performance.now()
+    const duration = 550
+    const ease = (t) => 1 - Math.pow(1 - t, 3)
+
+    const step = () => {
+      if (stopped) return
+      const progress = Math.min(1, (performance.now() - startTime) / duration)
+      window.scrollTo(0, startY + distance * ease(progress))
+      if (progress >= 1) stop()
+    }
+
+    function stop() {
+      stopped = true
+      cancelFrame(step)
+      document.documentElement.style.overflowAnchor = ''
+    }
+
+    document.documentElement.style.overflowAnchor = 'none'
+    window.addEventListener('wheel', stop, { passive: true, once: true })
+    window.addEventListener('touchstart', stop, { passive: true, once: true })
+    frame.postRender(step, true)
+    return () => {
+      stop()
+      window.removeEventListener('wheel', stop)
+      window.removeEventListener('touchstart', stop)
+    }
+  }, [open, reduceMotion])
+
   return (
-    <div className="border-b border-line">
+    <div ref={itemRef} className="scroll-mt-20 border-b border-line">
       <button
+        ref={buttonRef}
         type="button"
         onClick={onToggle}
         aria-expanded={open}
@@ -285,21 +363,23 @@ function FocusItem({ problem, open, onToggle }) {
         variants={{
           open: {
             height: 'auto',
-            transition: { height: { duration: 0.45, ease: [0.32, 0.72, 0, 1] } },
+            transition: { height: { duration: 0.4, ease: [0.32, 0.72, 0, 1] } },
           },
           closed: {
             height: 0,
-            transition: { height: { duration: 0.35, ease: [0.32, 0.72, 0, 1] } },
+            transition: { height: { duration: 0.2, ease: [0.4, 0, 0.2, 1] } },
           },
         }}
         className="overflow-hidden"
+        data-focus-panel
         aria-hidden={!open}
         inert={!open}
       >
         <motion.div
+          ref={contentRef}
           variants={{
-            open: { opacity: 1, y: 0, transition: { duration: 0.3, delay: 0.08, ease: 'easeOut' } },
-            closed: { opacity: 0, y: -6, transition: { duration: 0.18, ease: 'easeIn' } },
+            open: { opacity: 1, y: 0, transition: { duration: 0.35, ease: 'easeOut' } },
+            closed: { opacity: 0, y: -6, transition: { duration: 0.12, ease: 'easeIn' } },
           }}
           style={{ willChange: 'opacity, transform' }}
         >
