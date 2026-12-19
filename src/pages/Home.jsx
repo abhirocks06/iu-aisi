@@ -395,13 +395,11 @@ export default function Home() {
         <div className="mx-auto max-w-site px-5 py-20 sm:px-8 sm:py-28">
           <MissionScrollReveal />
 
-          <ol className="mx-auto mt-16 grid max-w-5xl gap-0 border-t border-line sm:mt-20 sm:grid-cols-3">
+          <ol className="mx-auto mt-16 grid max-w-5xl gap-0 sm:mt-20 sm:grid-cols-3">
             {missionPillars.map((pillar, i) => (
               <li
                 key={pillar.title}
-                className={`flex flex-col px-0 py-10 text-left sm:px-8 sm:py-12 ${
-                  i > 0 ? 'border-t border-line sm:border-t-0 sm:border-l' : ''
-                }`}
+                className="flex flex-col px-0 py-10 text-left sm:px-8 sm:py-12"
               >
                 <span className="font-display text-3xl tracking-tight text-crimson sm:text-4xl">
                   {String(i + 1).padStart(2, '0')}
