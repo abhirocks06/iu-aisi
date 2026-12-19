@@ -233,7 +233,7 @@ export default function Home() {
           io.disconnect()
         }
       },
-      { threshold: 1, rootMargin: '0px 0px -28% 0px' },
+      { threshold: 0.2, rootMargin: '0px 0px -15% 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
