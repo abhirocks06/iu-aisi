@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import HeroVisual from '../components/HeroVisual'
 import { BEINVOLVED_URL, DISCORD_INVITE } from '../data/site'
 
@@ -8,80 +8,80 @@ const problems = [
   {
     title: 'AI Alignment & Control',
     art: '/art/focus-alignment.jpg',
-    lede: 'How can we ensure advanced AI systems act as intended and remain under human control?',
+    bg: '#e8d8c1',
+    lede: 'How can we ensure increasingly capable AI systems act as intended and remain under human control?',
     facts: [
-      {
-        title: 'Aligned objectives',
-        copy: 'Specifying goals clearly so systems do what we intend.',
-      },
-      {
-        title: 'Unexpected behavior',
-        copy: 'How models act unpredictably when operating beyond their training.',
-      },
-      {
-        title: 'Human oversight',
-        copy: 'Keeping the ability to monitor, intervene in, and stop capable systems.',
-      },
+      { title: 'Objective alignment', copy: 'Ensuring AI systems pursue goals consistent with human intentions.' },
+      { title: 'Behavioral reliability', copy: 'Understanding how systems behave in unfamiliar situations.' },
+      { title: 'Human oversight', copy: 'Maintaining the ability to monitor, intervene in, and control AI systems.' },
     ],
   },
   {
     title: 'Geopolitical Competition',
     art: '/art/problem-race.jpg',
-    lede: 'How can nations navigate competition over advanced AI while maintaining global stability and safety?',
+    bg: '#e9dac3',
+    lede: 'How can nations compete for AI leadership while maintaining global stability and safety?',
     facts: [
-      { title: 'Strategic competition', copy: 'How rivalry between nations shapes the pace and priorities of AI development.' },
-      { title: 'AI leadership', copy: 'Who leads at the frontier, and what that leadership means for safety.' },
-      { title: 'International cooperation', copy: 'Where shared standards and coordination can reduce risk.' },
+      { title: 'Strategic competition', copy: 'How rivalry between nations shapes AI development and safety priorities.' },
+      { title: 'Technological advantage', copy: 'How compute, talent, and AI shape global influence.' },
+      { title: 'International cooperation', copy: 'Reducing risks through shared standards and agreements.' },
     ],
   },
   {
     title: 'Economic Transformation',
     art: '/art/focus-jobs.jpg',
-    lede: 'How will increasingly capable AI reshape labor markets, economic institutions, and the distribution of wealth?',
+    bg: '#e7d3ba',
+    lede: 'How will AI reshape labor markets, economic institutions, and the distribution of wealth?',
     facts: [
-      { title: 'Automation', copy: 'Which tasks and roles AI is likely to transform first.' },
-      { title: 'Labor markets', copy: 'How work, skills, and entry-level paths may change.' },
-      { title: 'Economic inequality', copy: 'How gains from AI could be distributed across workers, firms, and countries.' },
+      { title: 'Automation', copy: 'Which tasks and occupations AI could automate or augment.' },
+      { title: 'Labor markets', copy: 'How AI may reshape employment, wages, and demand for skills.' },
+      { title: 'Wealth distribution', copy: 'Who benefits from the economic gains of AI.' },
     ],
   },
   {
     title: 'Biosecurity & Cybersecurity',
     art: '/art/focus-bio.jpg',
-    lede: 'How can society mitigate the misuse of increasingly capable AI systems?',
+    bg: '#ece3d4',
+    bgGradient: 'linear-gradient(to bottom, #ece3d4 0%, #ece3d4 82%, #8a8b79 82%, #8a8b79 100%)',
+    zoom: 1.12,
+    lede: 'How can we prevent advances in AI from amplifying biological and cyber threats?',
     facts: [
-      { title: 'Dual-use capabilities', copy: 'How the same systems can aid science and amplify malicious use.' },
-      { title: 'Threat prevention', copy: 'Approaches to keeping dangerous capabilities out of the wrong hands.' },
-      { title: 'Safety evaluations', copy: 'How models are tested for risky capabilities before release.' },
+      { title: 'Dual-use capabilities', copy: 'How AI can advance scientific discovery while enabling new threats.' },
+      { title: 'Defensive capabilities', copy: 'How AI can strengthen biological and cybersecurity defenses.' },
+      { title: 'Safety evaluations', copy: 'Identifying and assessing dangerous model capabilities.' },
     ],
   },
   {
     title: 'AI & National Security',
     art: '/art/focus-war.jpg',
+    bg: '#e8d7bd',
     lede: 'What are the implications of AI for military operations, strategic stability, and international security?',
     facts: [
-      { title: 'Autonomous systems', copy: 'Systems that select and engage targets with less human involvement.' },
-      { title: 'Human oversight', copy: 'Keeping people accountable for consequential decisions.' },
-      { title: 'Escalation', copy: 'How faster decision cycles could push conflicts out of control.' },
+      { title: 'Military autonomy', copy: 'The implications of increasingly autonomous military systems.' },
+      { title: 'Decision-making', copy: 'The role of AI in military decisions and human accountability.' },
+      { title: 'Escalation risks', copy: 'How AI could affect deterrence, crisis stability, and conflict escalation.' },
     ],
   },
   {
     title: 'Openness & Access',
     art: '/art/focus-open.jpg',
-    lede: 'How should access to advanced AI capabilities be balanced against security and safety concerns?',
+    bg: '#e7d6bc',
+    lede: 'How can we balance broad access to advanced AI with the need for safety and security?',
     facts: [
-      { title: 'Open-weight models', copy: 'Models anyone can download, study, and modify.' },
-      { title: 'Democratization', copy: 'Broader access to capability, and the tradeoffs that come with it.' },
-      { title: 'Concentration of power', copy: 'How closed systems keep influence with a few organizations.' },
+      { title: 'Open-weight models', copy: 'The benefits and risks of publicly releasing model weights.' },
+      { title: 'Access governance', copy: 'How access to powerful AI capabilities should be managed.' },
+      { title: 'Concentration of power', copy: 'The implications of concentrated control over AI development.' },
     ],
   },
   {
     title: 'AI Consciousness & Welfare',
     art: '/art/focus-welfare.jpg',
+    bg: '#e5d3bb',
     lede: 'Could artificial systems develop morally relevant experiences, and how should society respond?',
     facts: [
-      { title: 'Consciousness', copy: 'What it would take for an AI system to have experiences.' },
-      { title: 'Moral status', copy: 'Whether and when models deserve moral consideration.' },
-      { title: 'Ethics', copy: 'How to act responsibly while the science remains uncertain.' },
+      { title: 'Consciousness', copy: 'Whether artificial systems could develop subjective experiences.' },
+      { title: 'Moral status', copy: 'Whether and when AI systems warrant moral consideration.' },
+      { title: 'Model welfare', copy: 'How to treat AI systems amid uncertainty about their experiences.' },
     ],
   },
 ]
@@ -112,7 +112,7 @@ const risks = [
 const missionPillars = [
   {
     title: 'Research',
-    copy: 'Examining the technical, economic, geopolitical, and ethical implications of advanced AI.',
+    copy: 'Examining the technical, economic, geopolitical, and ethical implications of emerging AI capabilities.',
   },
   {
     title: 'Education',
@@ -124,15 +124,19 @@ const missionPillars = [
   },
 ]
 
-function Plate({ src, className = '', loading = 'lazy' }) {
+function Plate({ src, className = '', loading = 'lazy', fit = 'cover', bg, bgGradient, zoom }) {
   return (
-    <div className={`overflow-hidden rounded-sm bg-surface-muted ${className}`}>
+    <div
+      className={`overflow-hidden rounded-sm bg-surface-muted ${className}`}
+      style={bgGradient ? { backgroundImage: bgGradient } : bg ? { backgroundColor: bg } : undefined}
+    >
       <img
         src={src}
         alt=""
         loading={loading}
         decoding="async"
-        className="h-full w-full object-cover"
+        style={zoom ? { transform: `scale(${zoom})` } : undefined}
+        className={`h-full w-full ${fit === 'contain' ? (zoom ? '' : 'scale-[1.06] ') + 'object-contain' : 'object-cover'}`}
       />
     </div>
   )
@@ -179,7 +183,7 @@ function SoftReveal({ children, className, duration = 1, delay = 0, margin = '-4
 }
 
 const MISSION_TEXT =
-  'Our mission is to reduce the risks of advanced AI and contribute to its responsible development through research, education, and public engagement.'
+  'Our mission is to contribute to the safe and responsible development of AI through research, education, and public engagement.'
 const MISSION_WORDS = MISSION_TEXT.split(' ')
 
 function MissionWord({ word, index, total, progress }) {
@@ -313,6 +317,8 @@ function FocusItem({ problem, open, onToggle }) {
 export default function Home() {
   const underlineRef = useRef(null)
   const [openFocus, setOpenFocus] = useState(null)
+  const [selectedFocus, setSelectedFocus] = useState(problems[0].title)
+  const activeProblem = problems.find((p) => p.title === selectedFocus) ?? problems[0]
 
   useEffect(() => {
     const el = underlineRef.current
@@ -418,7 +424,74 @@ export default function Home() {
             </h2>
           </SoftReveal>
 
-          <div className="mt-8 border-t border-line sm:mt-10">
+          {/* Desktop: titles on left, picture + text on right */}
+          <div className="mt-10 hidden lg:grid lg:grid-cols-12 lg:gap-12">
+            <div
+              role="tablist"
+              aria-label="Areas of focus"
+              className="flex h-full flex-col divide-y divide-line border-t border-b border-line lg:col-span-4"
+            >
+              {problems.map((problem) => {
+                const active = selectedFocus === problem.title
+                return (
+                  <button
+                    key={problem.title}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setSelectedFocus(problem.title)}
+                    className={`flex flex-1 cursor-pointer items-center text-left transition-colors focus:outline-none ${
+                      active ? 'text-crimson' : 'text-muted hover:text-ink'
+                    }`}
+                  >
+                    <span className="font-display text-xl tracking-tight xl:text-[1.35rem]">
+                      {problem.title}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="lg:col-span-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeProblem.title}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <p className="min-h-[2.5em] font-display text-2xl leading-[1.25] tracking-tight text-ink xl:text-[1.75rem] xl:leading-[1.22]">
+                    {activeProblem.lede}
+                  </p>
+                  <Plate
+                    src={activeProblem.art}
+                    bg={activeProblem.bg}
+                    bgGradient={activeProblem.bgGradient}
+                    zoom={activeProblem.zoom}
+                    fit={activeProblem.bg ? 'contain' : 'cover'}
+                    className="mt-4 aspect-[2/1] w-full"
+                    loading="eager"
+                  />
+                  <ul className="mt-6 grid min-h-[5.5rem] grid-cols-3 divide-x divide-line">
+                    {activeProblem.facts.map((fact) => (
+                      <li key={fact.title} className="px-6 first:pl-0 last:pr-0">
+                        <p className="text-base font-medium tracking-tight text-ink">
+                          {fact.title}
+                        </p>
+                        <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
+                          {fact.copy}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Mobile: accordion drawers */}
+          <div className="mt-8 border-t border-line sm:mt-10 lg:hidden">
             {problems.map((problem) => (
               <FocusItem
                 key={problem.title}
