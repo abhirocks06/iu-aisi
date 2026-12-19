@@ -31,8 +31,8 @@ function BurgerButton({ open, onClick }) {
 
 function desktopClass(isActive) {
   return [
-    'py-1 text-sm font-normal tracking-wide no-underline transition-colors',
-    isActive ? 'text-ink' : 'text-ink-soft hover:text-ink',
+    'py-1 text-sm font-normal tracking-normal no-underline transition-colors',
+    isActive ? 'text-ink' : 'text-ink/70 hover:text-ink',
   ].join(' ')
 }
 
@@ -52,7 +52,7 @@ function MobileMenuOverlay({ pathname, onClose }) {
       aria-modal="true"
       aria-label="Mobile navigation"
     >
-      <div className="h-14 shrink-0 bg-paper" aria-hidden />
+      <div className="h-16 shrink-0 bg-paper" aria-hidden />
       <div className="mx-auto flex w-full max-w-site flex-1 flex-col px-5 sm:px-8">
         <nav className="flex flex-col gap-7 pt-8" aria-label="Mobile">
           {links.map((link, index) =>
@@ -148,7 +148,7 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-[60] bg-paper text-ink">
-        <div className="mx-auto flex h-14 max-w-site items-center gap-6 px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-site items-center gap-8 px-5 sm:px-8">
           <Link
             to="/"
             className="relative z-[60] select-none no-underline"
@@ -160,12 +160,13 @@ export default function Navbar() {
               }
             }}
           >
-            <span className="text-base font-medium tracking-[0.08em] text-ink uppercase">
+            <span className="font-display text-[1.35rem] font-medium tracking-[0.02em] text-ink uppercase">
               AISI
             </span>
           </Link>
 
-          <nav className="ml-auto hidden items-center gap-7 md:flex" aria-label="Primary">
+          <div className="ml-auto hidden items-center gap-2 md:flex">
+          <nav className="mr-5 hidden items-center gap-7 md:flex" aria-label="Primary">
             {links.map((link) =>
               link.external ? (
                 <a
@@ -188,15 +189,16 @@ export default function Navbar() {
                 </NavLink>
               ),
             )}
+          </nav>
             <a
               href={DISCORD_INVITE}
               target="_blank"
               rel="noreferrer"
-              className="btn-crimson !px-3.5 !py-1.5 text-xs"
+              className="btn-outline !border-line !bg-surface-muted !px-3.5 !py-1.5 text-xs text-ink hover:!bg-line"
             >
               Get involved
             </a>
-          </nav>
+          </div>
 
           <BurgerButton open={open} onClick={() => setOpen((value) => !value)} />
         </div>

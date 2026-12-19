@@ -237,10 +237,10 @@ function RiskCard({ risk }) {
   return (
     <li className="group flex flex-col">
       <Plate src={risk.art} className="aspect-square sm:aspect-[4/5]" />
-      <h4 className="mt-3 text-base font-medium tracking-tight text-ink sm:mt-5 sm:text-lg">
+      <h4 className="mt-3 text-lg font-medium tracking-tight text-ink sm:mt-5 sm:text-xl">
         {risk.title}
       </h4>
-      <p className="mt-1.5 text-sm leading-snug text-muted sm:mt-2 sm:text-[0.95rem] sm:leading-relaxed">
+      <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted sm:mt-2 sm:text-base">
         {risk.copy}
       </p>
     </li>
@@ -454,10 +454,10 @@ export default function Home() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeProblem.title}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.14, ease: 'easeOut' }}
                 >
                   <p className="min-h-[2.5em] font-display text-2xl leading-[1.25] tracking-tight text-ink xl:text-[1.75rem] xl:leading-[1.22]">
                     {activeProblem.lede}
@@ -514,9 +514,6 @@ export default function Home() {
               The future of AI concerns every discipline. Whether your interests lie in computer
               science, economics, philosophy, public policy, or something else entirely, there is a
               place for you in our community.
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-muted">
-              No prior experience with AI is required.
             </p>
           </div>
           <div className="flex shrink-0 flex-wrap justify-center gap-3 lg:justify-start">
