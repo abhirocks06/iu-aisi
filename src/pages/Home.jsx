@@ -6,25 +6,29 @@ import { BEINVOLVED_URL, DISCORD_INVITE } from '../data/site'
 
 const problems = [
   {
-    title: 'AI Alignment & Control',
+    title: 'Alignment & Control',
     art: '/art/focus-alignment.jpg',
     bg: '#e8d8c1',
     lede: 'How can we ensure increasingly capable AI systems act as intended and remain under human control?',
+    summary: 'We explore objective alignment, emergent behaviors, mechanistic interpretability, and methods for maintaining human oversight of increasingly autonomous systems.',
     facts: [
       { title: 'Objective alignment', copy: 'Ensuring AI systems pursue goals consistent with human intentions.' },
       { title: 'Behavioral reliability', copy: 'Understanding how systems behave in unfamiliar situations.' },
       { title: 'Human oversight', copy: 'Maintaining the ability to monitor, intervene in, and control AI systems.' },
+      { title: 'Interpretability', copy: 'Understanding the internal mechanisms behind model behavior.' },
     ],
   },
   {
-    title: 'Geopolitical Competition',
+    title: 'Geopolitics',
     art: '/art/problem-race.jpg',
     bg: '#e9dac3',
     lede: 'How can nations compete for AI leadership while maintaining global stability and safety?',
+    summary: 'We examine the geopolitics of AI, from semiconductor supply chains and export controls to competition over computing power, talent, and international governance.',
     facts: [
       { title: 'Strategic competition', copy: 'How rivalry between nations shapes AI development and safety priorities.' },
       { title: 'Technological advantage', copy: 'How compute, talent, and AI shape global influence.' },
       { title: 'International cooperation', copy: 'Reducing risks through shared standards and agreements.' },
+      { title: 'Export controls', copy: 'How restrictions on computing hardware shape access and competition.' },
     ],
   },
   {
@@ -32,10 +36,12 @@ const problems = [
     art: '/art/focus-jobs.jpg',
     bg: '#e7d3ba',
     lede: 'How will AI reshape labor markets, economic institutions, and the distribution of wealth?',
+    summary: 'We examine the implications of AI for job displacement, wage inequality, labor productivity, economic growth, and the distribution of capital and wealth.',
     facts: [
       { title: 'Automation', copy: 'Which tasks and occupations AI could automate or augment.' },
       { title: 'Labor markets', copy: 'How AI may reshape employment, wages, and demand for skills.' },
       { title: 'Wealth distribution', copy: 'Who benefits from the economic gains of AI.' },
+      { title: 'Productivity & growth', copy: 'How AI affects productivity, innovation, and economic growth.' },
     ],
   },
   {
@@ -45,21 +51,25 @@ const problems = [
     bgGradient: 'linear-gradient(to bottom, #ece3d4 0%, #ece3d4 82%, #8a8b79 82%, #8a8b79 100%)',
     zoom: 1.12,
     lede: 'How can we prevent advances in AI from amplifying biological and cyber threats?',
+    summary: 'We explore AI-enabled biological threats, automated cyberattacks, dual-use scientific research, and the development of defensive capabilities and safety evaluations.',
     facts: [
       { title: 'Dual-use capabilities', copy: 'How AI can advance scientific discovery while enabling new threats.' },
       { title: 'Defensive capabilities', copy: 'How AI can strengthen biological and cybersecurity defenses.' },
       { title: 'Safety evaluations', copy: 'Identifying and assessing dangerous model capabilities.' },
+      { title: 'Biosurveillance', copy: 'Detecting biological threats and misuse early.' },
     ],
   },
   {
-    title: 'AI & National Security',
+    title: 'National Security',
     art: '/art/focus-war.jpg',
     bg: '#e8d7bd',
     lede: 'What are the implications of AI for military operations, strategic stability, and international security?',
+    summary: 'We examine autonomous weapons, intelligence analysis, military decision-making, and the implications of AI for strategic deterrence and conflict escalation.',
     facts: [
       { title: 'Military autonomy', copy: 'The implications of increasingly autonomous military systems.' },
       { title: 'Decision-making', copy: 'The role of AI in military decisions and human accountability.' },
       { title: 'Escalation risks', copy: 'How AI could affect deterrence, crisis stability, and conflict escalation.' },
+      { title: 'Cyber conflict', copy: 'How AI shapes cyber operations and infrastructure defense.' },
     ],
   },
   {
@@ -67,21 +77,25 @@ const problems = [
     art: '/art/focus-open.jpg',
     bg: '#e7d6bc',
     lede: 'How can we balance broad access to advanced AI with the need for safety and security?',
+    summary: 'We explore open-weight models, model distillation, capability proliferation, access restrictions, and the concentration of power among frontier AI developers.',
     facts: [
       { title: 'Open-weight models', copy: 'The benefits and risks of publicly releasing model weights.' },
       { title: 'Access governance', copy: 'How access to powerful AI capabilities should be managed.' },
       { title: 'Concentration of power', copy: 'The implications of concentrated control over AI development.' },
+      { title: 'Diffusion & proliferation', copy: 'How capabilities spread through copying, distillation, and open research.' },
     ],
   },
   {
-    title: 'AI Consciousness & Welfare',
+    title: 'Consciousness & Welfare',
     art: '/art/focus-welfare.jpg',
     bg: '#e5d3bb',
     lede: 'Could artificial systems develop morally relevant experiences, and how should society respond?',
+    summary: 'We examine theories of consciousness, methods for assessing artificial sentience, the moral status of AI systems, and their potential welfare needs.',
     facts: [
       { title: 'Consciousness', copy: 'Whether artificial systems could develop subjective experiences.' },
       { title: 'Moral status', copy: 'Whether and when AI systems warrant moral consideration.' },
       { title: 'Model welfare', copy: 'How to treat AI systems amid uncertainty about their experiences.' },
+      { title: 'Sentience assessment', copy: 'Evaluating evidence for sentience in current and future systems.' },
     ],
   },
 ]
@@ -295,16 +309,9 @@ function FocusItem({ problem, open, onToggle }) {
               <p className="max-w-xl font-display text-xl leading-snug tracking-tight text-ink sm:text-2xl sm:leading-snug">
                 {problem.lede}
               </p>
-              <ul className="mt-7 max-w-xl space-y-6">
-                {problem.facts.map((fact) => (
-                  <li key={fact.title}>
-                    <p className="text-[0.95rem] font-medium tracking-tight text-ink sm:text-base">
-                      {fact.title}
-                    </p>
-                    <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{fact.copy}</p>
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-4 max-w-xl text-[1.0625rem] leading-[1.65] text-ink-soft">
+                {problem.summary}
+              </p>
             </div>
             <Plate src={problem.art} className="aspect-[4/3] w-full md:aspect-auto md:h-full md:min-h-[20rem]" loading="eager" />
           </div>
@@ -459,8 +466,11 @@ export default function Home() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.14, ease: 'easeOut' }}
                 >
-                  <p className="min-h-[2.5em] font-display text-2xl leading-[1.25] tracking-tight text-ink xl:text-[1.75rem] xl:leading-[1.22]">
+                  <p className="min-h-[2.5em] font-display text-[1.7rem] leading-[1.25] tracking-tight text-ink xl:text-[2rem] xl:leading-[1.22]">
                     {activeProblem.lede}
+                  </p>
+                  <p className="mt-3.5 min-h-[3.3em] max-w-2xl text-[1.0625rem] leading-[1.65] text-ink-soft">
+                    {activeProblem.summary}
                   </p>
                   <Plate
                     src={activeProblem.art}
@@ -468,21 +478,9 @@ export default function Home() {
                     bgGradient={activeProblem.bgGradient}
                     zoom={activeProblem.zoom}
                     fit={activeProblem.bg ? 'contain' : 'cover'}
-                    className="mt-4 aspect-[2/1] w-full"
+                    className="mt-6 aspect-[2/1] w-full"
                     loading="eager"
                   />
-                  <ul className="mt-6 grid min-h-[5.5rem] grid-cols-3 divide-x divide-line">
-                    {activeProblem.facts.map((fact) => (
-                      <li key={fact.title} className="px-6 first:pl-0 last:pr-0">
-                        <p className="text-base font-medium tracking-tight text-ink">
-                          {fact.title}
-                        </p>
-                        <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
-                          {fact.copy}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
                 </motion.div>
               </AnimatePresence>
             </div>
