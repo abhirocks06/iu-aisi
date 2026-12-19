@@ -301,13 +301,17 @@ function FocusItem({ problem, open, onToggle }) {
     const settledTop = initialTop - collapsingAbove
     const vh = window.innerHeight
     const navOffset = 88
-    const alreadyVisible = settledTop >= navOffset && settledTop + finalH <= vh - 24
+    const fits = finalH < vh - navOffset - 24
+    const alreadyVisible = fits
+      ? settledTop >= navOffset && settledTop + finalH <= vh - 24
+      : settledTop >= navOffset && settledTop <= vh * 0.42
     const desiredTop = alreadyVisible
       ? settledTop
-      : finalH < vh - navOffset - 24
+      : fits
         ? Math.max(navOffset, (vh - finalH) / 2)
         : navOffset
     const distance = settledTop - desiredTop
+    if (Math.abs(distance) < 4) return
     const startY = window.scrollY
     let stopped = false
     const startTime = performance.now()
