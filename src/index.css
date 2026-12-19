@@ -222,10 +222,10 @@
   .hero-rise,
   .hero-rise-delay,
   .hero-rise-delay-2 {
-    -webkit-mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.1) 60%, transparent 70%);
-    mask-image: linear-gradient(90deg, #000 30%, rgba(0,0,0,0.7) 40%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.1) 60%, transparent 70%);
-    -webkit-mask-size: 350% 100%;
-    mask-size: 350% 100%;
+    -webkit-mask-image: linear-gradient(90deg, #000 35%, rgba(0, 0, 0, 0.72) 44%, rgba(0, 0, 0, 0.38) 53%, rgba(0, 0, 0, 0.12) 62%, transparent 70%);
+    mask-image: linear-gradient(90deg, #000 35%, rgba(0, 0, 0, 0.72) 44%, rgba(0, 0, 0, 0.38) 53%, rgba(0, 0, 0, 0.12) 62%, transparent 70%);
+    -webkit-mask-size: 320% 100%;
+    mask-size: 320% 100%;
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
     -webkit-mask-clip: no-clip;
@@ -249,19 +249,19 @@
   }
 
   .hero-rise {
-    animation: heroReveal 1.3s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+    animation: heroReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   .hero-rise-delay {
-    animation: heroReveal 1.3s cubic-bezier(0.25, 0.1, 0.25, 1) 0.15s both;
+    animation: heroReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
   }
 
   .hero-rise-delay-2 {
-    animation: heroReveal 1.3s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s both;
+    animation: heroReveal 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
   }
 
   .hero-rise-delay-3 {
-    animation: heroFade 1.4s cubic-bezier(0.25, 0.1, 0.25, 1) 0.45s both;
+    animation: heroFade 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
   }
 }
 
@@ -286,20 +286,10 @@
     -webkit-mask-position: 100% 0;
     mask-position: 100% 0;
   }
-  70% {
-    opacity: 1;
-  }
-  99% {
-    opacity: 1;
-    -webkit-mask-position: 0% 0;
-    mask-position: 0% 0;
-  }
   to {
     opacity: 1;
     -webkit-mask-position: 0% 0;
     mask-position: 0% 0;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 }
 
