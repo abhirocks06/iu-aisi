@@ -149,21 +149,26 @@ function SoftReveal({
   fade = true,
 }) {
   const reduceMotion = useReducedMotion()
+  const [done, setDone] = useState(false)
   if (reduceMotion) return <div className={className}>{children}</div>
   const gradient = `linear-gradient(${angle}deg, #000 22%, rgba(0,0,0,0.65) 36%, rgba(0,0,0,0.22) 52%, transparent 70%)`
   return (
     <motion.div
       className={className}
-      style={{
-        WebkitMaskImage: gradient,
-        maskImage: gradient,
-        WebkitMaskSize: '400% 100%',
-        maskSize: '400% 100%',
-        WebkitMaskRepeat: 'no-repeat',
-        maskRepeat: 'no-repeat',
-        WebkitMaskClip: 'no-clip',
-        maskClip: 'no-clip',
-      }}
+      style={
+        done
+          ? undefined
+          : {
+              WebkitMaskImage: gradient,
+              maskImage: gradient,
+              WebkitMaskSize: '400% 100%',
+              maskSize: '400% 100%',
+              WebkitMaskRepeat: 'no-repeat',
+              maskRepeat: 'no-repeat',
+              WebkitMaskClip: 'no-clip',
+              maskClip: 'no-clip',
+            }
+      }
       initial={{
         ...(fade ? { opacity: 0 } : {}),
         WebkitMaskPosition: '100% 0',
@@ -175,6 +180,7 @@ function SoftReveal({
         maskPosition: '0% 0',
       }}
       viewport={{ once: true, margin }}
+      onAnimationComplete={() => setDone(true)}
       transition={{
         duration,
         delay,
