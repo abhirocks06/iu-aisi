@@ -11,6 +11,7 @@ const PAGE_TITLES = {
 }
 
 const SITE_NAME = 'AI Safety Initiative @ IU'
+const SITE_URL = 'https://aisafetyiu.org'
 
 function titleForPath(pathname) {
   const exact = PAGE_TITLES[pathname]
@@ -38,6 +39,22 @@ export default function Layout() {
 
   useEffect(() => {
     document.title = titleForPath(pathname)
+
+    let canonical = document.head.querySelector('link[rel="canonical"]')
+    if (!canonical) {
+      canonical = document.createElement('link')
+      canonical.setAttribute('rel', 'canonical')
+      document.head.appendChild(canonical)
+    }
+    canonical.setAttribute('href', `${SITE_URL}${pathname === '/' ? '/' : pathname}`)
+
+    let ogUrl = document.head.querySelector('meta[property="og:url"]')
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta')
+      ogUrl.setAttribute('property', 'og:url')
+      document.head.appendChild(ogUrl)
+    }
+    ogUrl.setAttribute('content', `${SITE_URL}${pathname === '/' ? '/' : pathname}`)
   }, [pathname])
 
   return (
